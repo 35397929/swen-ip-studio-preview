@@ -1,0 +1,60 @@
+﻿html[data-theme='dark'] .swen-ui {
+  color-scheme: dark;
+  --sw-bg: #151b19;
+  --sw-surface: #202925;
+  --sw-sidebar: #19211e;
+  --sw-soft: #29352f;
+  --sw-text: #f4ecdc;
+  --sw-secondary: #d3d4c7;
+  --sw-muted: #a8b6ab;
+  --sw-line: #38453e;
+  --sw-strong-line: #53655a;
+  --sw-accent: #efaa77;
+  --sw-accent-soft: #402d23;
+  --sw-selected: #34423b;
+  --sw-success: #abc899;
+}
+[data-theme='dark'] :is(.primary, .steps .active b) {
+  color: #18201b;
+}
+[data-theme='dark'] :is(.primary:hover, .brandmark) {
+  background: #efaa77;
+  color: #18201b;
+}
+[data-theme='dark']
+  :is(
+    .note,
+    .err,
+    .director,
+    .job-panel,
+    .tile,
+    .option,
+    .stats,
+    .result-panel,
+    .shot-list,
+    .choice,
+    .art,
+    .shot-row,
+    .result,
+    .media-result
+  ) {
+  background: var(--sw-soft);
+  border-color: var(--sw-line);
+  color: var(--sw-text);
+}
+[data-theme='dark'] .preview-area {
+  background: #101613;
+}
+[data-theme='dark'] .chart {
+  color: #e8a86c;
+}
+[data-theme='dark'] .link:hover {
+  color: var(--sw-accent);
+}
+
+html[data-theme='dark'] .swen-ui {
+  --sw-elevation: 0 4px 0 #080f0c55, 0 14px 32px #080f0c42, inset 0 1px 0 #ffffff12;
+  --sw-press: 0 3px 0 #080f0c99, inset 0 1px 0 #ffffff66;
+}
+[data-theme='dark'] .stats-row > div { --tint: 17%; }
+[data-theme='dark'] #toast { background:#f4ecdc; color:#19211e; }

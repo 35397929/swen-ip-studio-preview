@@ -1,0 +1,84 @@
+/* 斯文 · 数字人 IP 工作台设计规范 V1.0：在根容器添加 .swen-ui。
+ * 色值与主要组件尺寸提取自现有工作台；此文件只作用于该容器。
+ * 组件库内部控件需要按 DESIGN.md 单独映射。 */
+.swen-ui {
+    --sw-bg: #faf7ef;
+    --sw-surface: #fffef9;
+    --sw-sidebar: #f2eee3;
+    --sw-soft: #f0efeb;
+    --sw-text: #203d35;
+    --sw-secondary: #5e5b55;
+    --sw-muted: #67685f;
+    --sw-line: #e3e0d9;
+    --sw-strong-line: #ccc8c0;
+    --sw-accent: #a7442b;
+    --sw-accent-soft: #f4e9e2;
+    --sw-success: #496852;
+    --sw-selected: #dbdfd1;
+    --sw-font: system-ui, 'SF Pro Text', 'PingFang SC', '微软雅黑', sans-serif;
+    --sw-display-font: 'Iowan Old Style', 'Palatino Linotype', 'Songti SC', 'STSong', serif;
+    --sw-radius-control: 10px;
+    --sw-radius-card: 16px;
+    --sw-radius-composer: 20px;
+    --sw-radius-dialog: 22px;
+    --sw-shadow-composer: 0 5px 20px rgb(32 29 24 / 0.045), 0 1px 2px rgb(32 29 24 / 0.035);
+    font-family: var(--sw-font);
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    background: var(--sw-bg);
+    color: var(--sw-text);
+    font-size: 14px;
+    line-height: 1.6;
+    color-scheme: light;
+}
+.swen-ui *, .swen-ui *::before, .swen-ui *::after { box-sizing: border-box; }
+.swen-ui :is(button, input, textarea, select) { font: inherit; }
+.swen-ui :is(button, a) { transition: background 180ms, color 180ms, box-shadow 180ms, transform 180ms; }
+.swen-ui :is(button, a):focus-visible { outline: 2px solid var(--sw-accent); outline-offset: 3px; }
+.swen-ui button { cursor: pointer; }
+.swen-ui button:disabled { cursor: not-allowed; opacity: 0.45; }
+.swen-ui .sw-button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 40px; padding: 10px 16px; border: 1px solid transparent;
+    border-radius: var(--sw-radius-control); font-size: 13px; font-weight: 500;
+    line-height: 1.4; text-decoration: none; white-space: nowrap;
+}
+.swen-ui .sw-button-primary { background: var(--sw-text); color: #fffef9; }
+.swen-ui .sw-button-primary:hover { background: #44413b; }
+.swen-ui .sw-button-secondary { border-color: var(--sw-line); background: var(--sw-surface); color: var(--sw-text); }
+.swen-ui .sw-button-secondary:hover { background: var(--sw-bg); }
+.swen-ui .sw-button-accent { background: var(--sw-accent); color: #fffef9; }
+.swen-ui .sw-card { background: var(--sw-surface); border: 1px solid var(--sw-line); border-radius: var(--sw-radius-card); padding: 24px; min-width: 0; }
+.swen-ui .sw-field { display: grid; gap: 8px; color: var(--sw-secondary); font-size: 13px; }
+.swen-ui .sw-input {
+    width: 100%; border: 1px solid var(--sw-strong-line); border-radius: var(--sw-radius-control);
+    padding: 11px 12px; font-size: 14px; line-height: 1.6; color: var(--sw-text); background: var(--sw-surface);
+}
+.swen-ui .sw-input:focus { outline: none; border-color: var(--sw-accent); box-shadow: 0 0 0 3px var(--sw-accent-soft); }
+.swen-ui .sw-input::placeholder { color: var(--sw-muted); }
+.swen-ui .sw-composer {
+    padding: 22px 22px 16px; background: var(--sw-surface); border: 1px solid var(--sw-strong-line);
+    border-radius: var(--sw-radius-composer); box-shadow: var(--sw-shadow-composer);
+}
+.swen-ui .sw-composer:focus-within { border-color: var(--sw-accent); box-shadow: 0 0 0 3px var(--sw-accent-soft), var(--sw-shadow-composer); }
+.swen-ui .sw-composer textarea { width: 100%; min-height: 62px; resize: vertical; border: 0; outline: 0; background: transparent; color: var(--sw-text); font-size: 15px; line-height: 1.8; }
+.swen-ui .sw-composer textarea::placeholder { color: var(--sw-muted); }
+.swen-ui .sw-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 6px; color: var(--sw-accent); background: var(--sw-accent-soft); font-size: 12px; }
+.swen-ui .sw-badge-success { color: var(--sw-success); background: var(--sw-soft); }
+.swen-ui .sw-welcome { font-family: var(--sw-display-font); font-weight: 500; font-size: clamp(30px, 3vw, 42px); line-height: 1.35; letter-spacing: -0.8px; }
+.swen-ui .sw-page-title { font-size: 30px; font-weight: 650; letter-spacing: -0.8px; }
+.swen-ui .sw-muted { color: var(--sw-muted); }
+@media (max-width: 760px) {
+    .swen-ui .sw-button { min-height: 44px; }
+    .swen-ui .sw-card { padding: 20px; }
+    .swen-ui .sw-composer { padding: 20px 18px 16px; }
+    .swen-ui .sw-page-title { font-size: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .swen-ui *, .swen-ui *::before, .swen-ui *::after { transition: none !important; scroll-behavior: auto !important; }
+}
+
+.swen-ui {
+  --sw-elevation: 0 4px 0 #203d350d, 0 14px 34px #202d260c, inset 0 1px 0 #fffc;
+  --sw-press: 0 3px 0 #10221d3d, inset 0 1px 0 #ffffff47;
+}
